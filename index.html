@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serrurier 58 - Dépannage Serrurerie 24h/24 à Nevers | Intervention Rapide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bleu-fonce: #003d82;
+            --bleu-clair: #0066cc;
+            --orange: #ff6b35;
+            --orange-clair: #ff8555;
+            --gris-fonce: #2c3e50;
+            --gris-moyen: #4a5568;
+            --gris-clair: #e2e8f0;
+            --blanc: #ffffff;
+            --noir: #1a202c;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #f7fafc;
+            color: var(--gris-fonce);
+            line-height: 1.6;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes slideRight {
+            from {
+                transform: translateX(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Bande urgence */
+        .urgence-banner {
+            background: var(--orange);
+            color: var(--blanc);
+            padding: 0.8rem;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 10px rgba(255, 107, 53, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        .urgence-banner a {
+            color: var(--blanc);
+            text-decoration: underline;
+            margin-left: 1rem;
+        }
+
+        /* Header */
+        header {
+            background: var(--blanc);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--bleu-fonce);
+        }
+
+        .logo-text h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--bleu-fonce);
+            margin-bottom: 0.2rem;
+        }
+
+        .logo-text p {
+            font-size: 0.85rem;
+            color: var(--orange);
+            font-weight: 600;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: var(--gris-fonce);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--bleu-clair);
+        }
+
+        .header-cta {
+            background: var(--orange);
+            color: var(--blanc);
+            padding: 0.9rem 2rem;
+            border-radius: 5px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .header-cta:hover {
+            background: var(--orange-clair);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--bleu-fonce) 0%, var(--bleu-clair) 100%);
+            color: var(--blanc);
+            padding: 6rem 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=80') center/cover;
+            opacity: 0.15;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-highlight {
+            color: var(--orange);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .hero-feature {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-feature h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--orange);
+            color: var(--blanc);
+            padding: 1.3rem 3rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        .hero-cta:hover {
+            background: var(--orange-clair);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.5);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 3rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--bleu-fonce);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--gris-moyen);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Services */
+        .services {
+            background: var(--blanc);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: #f7fafc;
+            border: 2px solid var(--gris-clair);
+            border-radius: 15px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--bleu-clair), var(--orange));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 61, 130, 0.15);
+            border-color: var(--bleu-clair);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            color: var(--bleu-clair);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            color: var(--gris-fonce);
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--gris-moyen);
+            line-height: 1.7;
+        }
+
+        /* Urgence */
+        .urgence-section {
+            background: linear-gradient(135deg, var(--orange) 0%, var(--orange-clair) 100%);
+            color: var(--blanc);
+            text-align: center;
+        }
+
+        .urgence-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .urgence-content h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        .urgence-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+        }
+
+        .urgence-phone {
+            display: inline-flex;
+            align-items: center;
+            gap: 1.5rem;
+            background: var(--blanc);
+            color: var(--orange);
+            padding: 1.5rem 3rem;
+            border-radius: 50px;
+            font-size: 2rem;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+
+        .urgence-phone:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Zone intervention */
+        .zone {
+            background: #f7fafc;
+        }
+
+        .zone-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .zone-text h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            color: var(--bleu-fonce);
+            margin-bottom: 1.5rem;
+        }
+
+        .zone-text p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            color: var(--gris-moyen);
+        }
+
+        .zone-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .zone-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem;
+            background: var(--blanc);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .zone-item-icon {
+            color: var(--orange);
+            font-size: 1.2rem;
+        }
+
+        /* Infos */
+        .infos {
+            background: var(--blanc);
+        }
+
+        .infos-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .info-card {
+            background: #f7fafc;
+            padding: 3rem;
+            border-radius: 15px;
+            border-left: 5px solid var(--bleu-clair);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .info-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            color: var(--bleu-fonce);
+            margin-bottom: 1.5rem;
+        }
+
+        .info-card p {
+            margin-bottom: 1rem;
+            color: var(--gris-moyen);
+            line-height: 1.8;
+        }
+
+        .info-card a {
+            color: var(--orange);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .info-card a:hover {
+            color: var(--bleu-clair);
+        }
+
+        .horaires-badge {
+            display: inline-block;
+            background: var(--orange);
+            color: var(--blanc);
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 700;
+            margin-top: 1rem;
+        }
+
+        /* Garanties */
+        .garanties {
+            background: var(--bleu-fonce);
+            color: var(--blanc);
+        }
+
+        .garanties-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .garantie-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .garantie-icon {
+            font-size: 3rem;
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+
+        .garantie-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--gris-fonce);
+            color: var(--blanc);
+            padding: 3rem;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .footer-contact {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--orange);
+            margin-top: 1.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-features {
+                grid-template-columns: 1fr;
+            }
+
+            .zone-content,
+            .infos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .garanties-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .hero-cta,
+            .urgence-phone {
+                font-size: 1.1rem;
+                padding: 1rem 2rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .zone-list {
+                grid-template-columns: 1fr;
+            }
+
+            .garanties-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Bande urgence -->
+    <div class="urgence-banner">
+        🚨 URGENCE SERRURERIE 24h/24 • 7j/7 • Intervention Rapide
+        <a href="tel:0784741844">📞 07 84 74 18 44</a>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-icon">🔐</span>
+                <div class="logo-text">
+                    <h1>SERRURIER 58</h1>
+                    <p>Dépannage & Sécurité • Nevers</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#zone">Zone d'intervention</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="tel:0784741844" class="header-cta">☎️ Appeler</a>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h2>Serrurier Dépanneur <span class="hero-highlight">à Nevers</span></h2>
+                <p>Intervention rapide 24h/24 et 7j/7 pour tous vos problèmes de serrurerie dans la Nièvre et environs</p>
+                
+                <div class="hero-features">
+                    <div class="hero-feature">
+                        <div class="hero-feature-icon">⚡</div>
+                        <h3>Intervention Rapide</h3>
+                        <p>Sur place en 30 min</p>
+                    </div>
+                    <div class="hero-feature">
+                        <div class="hero-feature-icon">🔓</div>
+                        <h3>Sans Casse</h3>
+                        <p>Ouverture fine</p>
+                    </div>
+                    <div class="hero-feature">
+                        <div class="hero-feature-icon">💰</div>
+                        <h3>Devis Gratuit</h3>
+                        <p>Tarifs transparents</p>
+                    </div>
+                </div>
+
+                <a href="tel:0784741844" class="hero-cta">
+                    📞 07 84 74 18 44
+                    <span>Appelez maintenant</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Nos Services de Serrurerie</h2>
+                <p>Une expertise complète pour tous vos besoins en serrurerie et sécurité</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-icon">🚪</div>
+                    <h3>Ouverture de Porte</h3>
+                    <p>Porte claquée, clé perdue ou cassée ? Ouverture rapide et sans casse de tous types de serrures.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">🔧</div>
+                    <h3>Changement de Serrure</h3>
+                    <p>Remplacement et installation de serrures 3 points, 5 points, serrures de sécurité certifiées.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">🛡️</div>
+                    <h3>Blindage de Porte</h3>
+                    <p>Renforcez la sécurité de votre habitation avec un blindage de porte professionnel.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">🔑</div>
+                    <h3>Reproduction de Clés</h3>
+                    <p>Duplication de clés de tous types : classiques, sécurisées, anti-crochetage.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">💼</div>
+                    <h3>Coffre-Fort</h3>
+                    <p>Ouverture, installation et dépannage de coffres-forts pour particuliers et professionnels.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">🏢</div>
+                    <h3>Serrurerie Métallique</h3>
+                    <p>Barreaux de fenêtres, grilles de protection, garde-corps, rampes d'escalier sur mesure.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">🚗</div>
+                    <h3>Portes de Garage</h3>
+                    <p>Dépannage et réparation de portes de garage manuelles, automatiques et sectionnelles.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">🪟</div>
+                    <h3>Vitres & Vitrages</h3>
+                    <p>Réparation de vitres cassées : simple, double et triple vitrage pour une sécurité optimale.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">🔨</div>
+                    <h3>Mise en Sécurité</h3>
+                    <p>Intervention d'urgence après effraction pour sécuriser rapidement votre logement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Urgence -->
+    <section class="urgence-section">
+        <div class="container">
+            <div class="urgence-content">
+                <h2>Une Urgence ? Nous Intervenons 24h/24</h2>
+                <p>Disponible jour et nuit, week-end et jours fériés pour tous vos dépannages urgents dans la Nièvre</p>
+                <a href="tel:0784741844" class="urgence-phone">
+                    📞 07 84 74 18 44
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Zone intervention -->
+    <section id="zone" class="zone">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Zone d'Intervention</h2>
+                <p>Nous intervenons dans toute la Nièvre et le sud du département</p>
+            </div>
+            <div class="zone-content">
+                <div class="zone-text reveal">
+                    <h3>Serrurier basé à Nevers</h3>
+                    <p><strong>Serrurier Sud 58</strong> est une entreprise spécialisée dans la serrurerie basée à Nevers, avec une couverture complète du Sud Nivernais.</p>
+                    <p>Nous intervenons rapidement pour toute urgence de serrurerie dans <strong>le sud de la Nièvre, Nevers et ses environs</strong>.</p>
+                    <p>Que ce soit pour une <strong>ouverture de porte urgente, un blindage, un changement de serrure ou une mise en sécurité après effraction</strong>, nous sommes à votre disposition 24h/24 et 7j/7.</p>
+                </div>
+                <div class="zone-list reveal">
+                    <div class="zone-item">
+                        <span class="zone-item-icon">📍</span>
+                        <span>Nevers</span>
+                    </div>
+                    <div class="zone-item">
+                        <span class="zone-item-icon">📍</span>
+                        <span>Varennes-Vauzelles</span>
+                    </div>
+                    <div class="zone-item">
+                        <span class="zone-item-icon">📍</span>
+                        <span>Fourchambault</span>
+                    </div>
+                    <div class="zone-item">
+                        <span class="zone-item-icon">📍</span>
+                        <span>Coulanges-lès-Nevers</span>
+                    </div>
+                    <div class="zone-item">
+                        <span class="zone-item-icon">📍</span>
+                        <span>Garchizy</span>
+                    </div>
+                    <div class="zone-item">
+                        <span class="zone-item-icon">📍</span>
+                        <span>Marzy</span>
+                    </div>
+                    <div class="zone-item">
+                        <span class="zone-item-icon">📍</span>
+                        <span>Pougues-les-Eaux</span>
+                    </div>
+                    <div class="zone-item">
+                        <span class="zone-item-icon">📍</span>
+                        <span>Sud Nièvre</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="infos">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Nous Contacter</h2>
+                <p>Une question ? Un devis ? N'hésitez pas à nous appeler</p>
+            </div>
+            <div class="infos-grid">
+                <div class="info-card reveal">
+                    <h3>📍 Notre Adresse</h3>
+                    <p><strong>Serrurier 58</strong><br>
+                    (Serrurier Sud 58)<br>
+                    14 Rue de la Barre<br>
+                    58000 Nevers</p>
+                    
+                    <p style="margin-top: 2rem;"><strong>📞 Téléphone :</strong><br>
+                    <a href="tel:0784741844">07 84 74 18 44</a></p>
+                    
+                    <div class="horaires-badge">
+                        ⏰ Ouvert 24h/24 • 7j/7
+                    </div>
+                </div>
+                <div class="info-card reveal">
+                    <h3>✅ Nos Engagements</h3>
+                    <p>✓ <strong>Intervention rapide</strong> : sur place en 30 minutes</p>
+                    <p>✓ <strong>Devis gratuit</strong> avant intervention</p>
+                    <p>✓ <strong>Tarifs transparents</strong> : pas de frais cachés</p>
+                    <p>✓ <strong>Travail soigné</strong> : ouverture sans casse privilégiée</p>
+                    <p>✓ <strong>Disponibilité totale</strong> : 24h/24, 7j/7, jours fériés</p>
+                    <p>✓ <strong>Professionnalisme</strong> : serrurier qualifié et expérimenté</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Garanties -->
+    <section class="garanties">
+        <div class="container">
+            <div class="section-header reveal" style="color: white;">
+                <h2 style="color: white;">Pourquoi Nous Choisir ?</h2>
+                <p style="color: rgba(255,255,255,0.9);">Votre sécurité est notre priorité</p>
+            </div>
+            <div class="garanties-grid">
+                <div class="garantie-card reveal">
+                    <div class="garantie-icon">⚡</div>
+                    <h3>Intervention Rapide</h3>
+                    <p>Arrivée sur place en 30 minutes maximum</p>
+                </div>
+                <div class="garantie-card reveal">
+                    <div class="garantie-icon">🎯</div>
+                    <h3>Expertise Locale</h3>
+                    <p>Connaissance parfaite de Nevers et environs</p>
+                </div>
+                <div class="garantie-card reveal">
+                    <div class="garantie-icon">💯</div>
+                    <h3>Qualité Garantie</h3>
+                    <p>Travail professionnel et matériel de qualité</p>
+                </div>
+                <div class="garantie-card reveal">
+                    <div class="garantie-icon">🤝</div>
+                    <h3>Service Client</h3>
+                    <p>À votre écoute et conseils personnalisés</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Serrurier 58 (Serrurier Sud 58) • Nevers • Nièvre</p>
+        <p>Dépannage Serrurerie 24h/24 • Intervention Rapide • Zone Sud Nièvre</p>
+        <p class="footer-contact">📞 07 84 74 18 44 • 📍 14 Rue de la Barre, 58000 Nevers</p>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
